@@ -40,6 +40,8 @@ export interface UiState {
   redoCount: number;
   /** 도움말 패널 */
   helpOpen: boolean;
+  /** 커밋 그래프 확대 배율 (저장소마다 기억, 0.3 ~ 2) */
+  graphZoom: number;
 }
 
 const EMPTY_REPO: RepoState = {
@@ -62,6 +64,7 @@ const ui: UiState = {
   undoCount: 0,
   redoCount: 0,
   helpOpen: false,
+  graphZoom: 1,
 };
 
 type Listener = () => void;

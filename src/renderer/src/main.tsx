@@ -11,6 +11,7 @@ import { mountDrag } from "@/interactions/drag";
 import { initGithub } from "@/components/pages/main/sections/dialogs/githubUtils";
 import { openSearch } from "@/components/pages/main/sections/dialogs/searchUtils";
 import { loadSettings, openSettings } from "@/components/pages/main/sections/dialogs/settingsUtils";
+import { stepGraphZoom } from "@/components/pages/main/sections/canvas/canvasUtils";
 import { cloneFlow } from "@/components/pages/main/sections/shell/welcomeUtils";
 import App from "@/App";
 
@@ -21,6 +22,11 @@ window.gitApi.onMenuClone(() => void cloneFlow());
 window.gitApi.onMenuSearch(openSearch);
 window.gitApi.onMenuSettings(openSettings);
 window.gitApi.onMenuApplyPatch(() => void applyPatch());
+window.gitApi.onMenuGraphZoom(stepGraphZoom);
+
+// ⌃ 휠은 그래프 위에서만 그래프를 확대한다. 다른 곳에서 Chromium 이 화면 전체를 확대하지 않게 막는다
+// (화면 전체 크기는 설정의 글자 크기로만 정한다)
+document.addEventListener("wheel", (e) => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
 
 mountDrag();
 mountContextMenu();

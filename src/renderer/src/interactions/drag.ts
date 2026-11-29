@@ -68,10 +68,13 @@ export function showInCanvas(res: Preview): void {
   const oldIds = new Set(Object.keys(s.commits));
   const newIds = new Set(Object.keys(res.state.commits).filter((c) => !oldIds.has(c)));
   const f = store.ui.filter;
-  const r = renderGraph(visibleRepo(res.state, f), { newIds, minWidth: byId("canvas-wrap").clientWidth, dim: dimmedCommits(res.state, f) });
+  const z = store.ui.graphZoom;
+  const r = renderGraph(visibleRepo(res.state, f), { newIds, minWidth: byId("canvas-wrap").clientWidth / z, dim: dimmedCommits(res.state, f) });
   const svg = byId("ghost-graph") as unknown as SVGSVGElement;
-  svg.setAttribute("width", String(r.width));
-  svg.setAttribute("height", String(r.height));
+  // 본 그래프와 같은 배율로 겹친다
+  svg.setAttribute("width", String(r.width * z));
+  svg.setAttribute("height", String(r.height * z));
+  svg.setAttribute("viewBox", `0 0 ${r.width} ${r.height}`);
   svg.innerHTML = r.svg;
   pinLaneNames();
   byId("canvas-wrap").classList.add("previewing");

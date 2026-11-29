@@ -254,6 +254,8 @@ export interface GitApi {
   onMenuClone(fn: () => void): void;
   onMenuSearch(fn: () => void): void;
   onMenuApplyPatch(fn: () => void): void;
+  /** 보기 메뉴 · ⌘+ ⌘− ⌘0: 그래프 확대 */
+  onMenuGraphZoom(fn: (dir: "in" | "out" | "reset") => void): void;
 }
 
 export interface GhUser {

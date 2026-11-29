@@ -201,6 +201,10 @@ flowchart LR
 | <kbd>⌘Z</kbd> | Undo last operation | | <kbd>⇧⌘Z</kbd> | Redo |
 | <kbd>⌘↵</kbd> | Commit | | <kbd>Esc</kbd> | Cancel drag / close menu |
 | <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> | Move through the graph | | <kbd>⇧F10</kbd> | Context menu for the focused item |
+| <kbd>⌘+</kbd> / <kbd>⌘−</kbd> | Zoom the graph in / out | | <kbd>⌘0</kbd> | Reset graph zoom to 100% |
+| <kbd>Ctrl</kbd> + scroll · pinch | Zoom the graph at the pointer | | | |
+
+Graph zoom (30–200%) only scales the commit graph and is remembered per repository; the whole-app size is the **Text size** slider in Settings.
 
 On Windows and Linux, use <kbd>Ctrl</kbd> instead of <kbd>⌘</kbd>.
 

@@ -69,6 +69,7 @@ npm run dist:mac # 배포용 .dmg (docs/RELEASE.md)
 - 서브모듈(상태·받기·열기), worktree(목록·다른 폴더에 체크아웃·열기·지우기, 다른 폴더가 쓰는 브랜치 표시), Git LFS 파일 표시와 미설치 안내
 - 예전 커밋 찾기(reflog): HEAD 기록과 앱 백업을 보여 주고, 어느 브랜치에서도 닿지 않는 커밋을 표시. 새 브랜치로 살리기·현재 브랜치에 복사·그 커밋으로 되돌리기(reset --keep)
 - 설정 (⌘,): 언어(시스템·한국어·English), 화면 색(시스템·밝게·어둡게), 글자 크기, 외부 에디터 명령, 자동 fetch, pull 방식, 켤 때 마지막 저장소 열기
+- 그래프 확대 (30–200%): ⌃ 휠 · 트랙패드 핀치(Chromium 은 ctrlKey 붙은 `wheel` 로 보낸다)는 포인터 자리를 지키며 확대, ⌘+ · ⌘− · ⌘0 (보기 메뉴), 캔버스 오른쪽 아래 배율 버튼(누르면 100%). 그래프는 원래 좌표(`viewBox`)로 그리고 SVG 화면 크기만 배율만큼 바꾸므로 hit test · `getBoundingClientRect` · 드래그 라벨 · 메뉴 위치는 변환 없이 맞고, 그래프 좌표로 옮기는 것(레인 이름 고정 = `scrollLeft / 배율`, 최소 폭 = 화면 폭 / 배율, 미리보기 겹침)만 나눈다. 계산은 `src/renderer/src/model/zoom.ts`, DOM 쪽은 `canvasUtils.ts`. 배율은 저장소 경로별로 localStorage(`ygg-graph-zoom`)에 기억. **기본 viewMenu 의 ⌘+ · ⌘− · ⌘0 (화면 전체 확대)은 그래프 확대로 바꿨다** — 화면 전체 크기는 설정의 글자 크기(`setZoomFactor`) 하나로만 정하고, 다른 곳의 ⌃ 휠은 막고, 핀치 visual zoom 은 `setVisualZoomLevelLimits(1, 1)` 로 끈다
 - 키보드만으로 사용: 그래프 화살표 탐색, Enter 고르기, Space 여러 개, Shift+F10 메뉴 (docs/ARCHITECTURE.md 의 접근성 표)
 - 다른 OAuth App 으로 시험하려면 `YGG_GH_CLIENT_ID` 환경 변수로 Client ID 를 바꿀 수 있음
 

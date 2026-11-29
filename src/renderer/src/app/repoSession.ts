@@ -4,6 +4,7 @@ import { byId } from "@/lib/dom";
 import { errorText } from "@/lib/html";
 import { store } from "@/app/store";
 import { NO_FILTER } from "@/model/filter";
+import { loadGraphZoom } from "@/components/pages/main/sections/canvas/canvasUtils";
 import { showNotice } from "@/components/ui/dialogUtils";
 import { toast } from "@/components/ui/toastUtils";
 import { t } from "@shared/i18n/i18n";
@@ -27,7 +28,7 @@ export function show(repo: RepoState | null): void {
   if (!repo || holdRefresh()) return;
   const firstOpen = shownRoot !== repo.root;
   shownRoot = repo.root ?? null;
-  store.update({ repo: adapt(repo), ...(firstOpen ? { log: [], selected: null, multi: [], selectedFile: null, undoCount: 0, redoCount: 0, filter: NO_FILTER } : {}) });
+  store.update({ repo: adapt(repo), ...(firstOpen ? { log: [], selected: null, multi: [], selectedFile: null, undoCount: 0, redoCount: 0, filter: NO_FILTER, graphZoom: loadGraphZoom(repo.root) } : {}) });
   store.flush();
   if (firstOpen) {
     scrollToHead();
