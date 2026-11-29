@@ -201,6 +201,10 @@ flowchart LR
 | <kbd>⌘Z</kbd> | 마지막 조작 되돌리기 | | <kbd>⇧⌘Z</kbd> | 다시 실행 |
 | <kbd>⌘↵</kbd> | 커밋 | | <kbd>Esc</kbd> | 끌기 취소 · 메뉴 닫기 |
 | <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> | 그래프에서 이동 | | <kbd>⇧F10</kbd> | 고른 항목의 메뉴 |
+| <kbd>⌘+</kbd> / <kbd>⌘−</kbd> | 그래프 크게 · 작게 | | <kbd>⌘0</kbd> | 그래프 배율 100% 로 |
+| <kbd>Ctrl</kbd> + 휠 · 핀치 | 포인터 자리에서 그래프 확대 | | | |
+
+그래프 확대(30–200%)는 커밋 그래프만 키우고 저장소마다 기억해요. 앱 전체 크기는 설정의 **글자 크기** 로 정해요.
 
 Windows 와 Linux 에서는 <kbd>⌘</kbd> 대신 <kbd>Ctrl</kbd> 을 써요.
 

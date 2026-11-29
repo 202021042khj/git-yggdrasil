@@ -35,6 +35,8 @@ export function createWindow(): BrowserWindow {
     },
   });
   guardNavigation(win);
+  // 트랙패드 핀치로 화면 전체가 확대(visual zoom)되지 않게 한다. 핀치는 그래프 확대에만 쓴다
+  void win.webContents.setVisualZoomLevelLimits(1, 1);
   setWindow(win);
   win.on("closed", () => setWindow(null));
   // 개발 중에는 Vite 개발 서버, 빌드 후에는 파일
@@ -90,7 +92,26 @@ export function buildMenu(): void {
       label: t("menu.find"),
       submenu: [{ label: t("menu.search"), accelerator: "CmdOrCtrl+K", click: () => send("menu:search") }],
     },
-    { role: "viewMenu" },
+    {
+      // 보기 메뉴: 기본 viewMenu 의 ⌘+ · ⌘− · ⌘0 (화면 전체 확대) 대신 그래프 확대에 쓴다.
+      // 화면 전체 크기는 설정의 "글자 크기" 하나로만 정한다 (webContents.setZoomFactor, src/main/settings.ts)
+      role: "viewMenu",
+      submenu: [
+        { label: t("menu.graphZoomReset"), accelerator: "CmdOrCtrl+0", click: () => send("menu:graphZoom", "reset") },
+        { label: t("menu.graphZoomIn"), accelerator: "CmdOrCtrl+=", click: () => send("menu:graphZoom", "in") },
+        // ⌘+ (Shift 를 누른 +) 와 숫자 패드도 같은 동작 (메뉴에는 숨김)
+        { label: t("menu.graphZoomIn"), accelerator: "CmdOrCtrl+Plus", visible: false, acceleratorWorksWhenHidden: true, click: () => send("menu:graphZoom", "in") },
+        { label: t("menu.graphZoomIn"), accelerator: "CmdOrCtrl+numadd", visible: false, acceleratorWorksWhenHidden: true, click: () => send("menu:graphZoom", "in") },
+        { label: t("menu.graphZoomOut"), accelerator: "CmdOrCtrl+-", click: () => send("menu:graphZoom", "out") },
+        { label: t("menu.graphZoomOut"), accelerator: "CmdOrCtrl+numsub", visible: false, acceleratorWorksWhenHidden: true, click: () => send("menu:graphZoom", "out") },
+        { type: "separator" },
+        { role: "reload" },
+        { role: "forceReload" },
+        { role: "toggleDevTools" },
+        { type: "separator" },
+        { role: "togglefullscreen" },
+      ],
+    },
     { role: "windowMenu" },
   ]));
 }

@@ -40,6 +40,7 @@ const gitApi: GitApi = {
   onMenuClone: (fn) => on("menu:clone", fn),
   onMenuSearch: (fn) => on("menu:search", fn),
   onMenuApplyPatch: (fn) => on("menu:applyPatch", fn),
+  onMenuGraphZoom: (fn) => on("menu:graphZoom", (dir) => { if (dir === "in" || dir === "out" || dir === "reset") fn(dir); }),
 };
 
 const ghApi: GhApi = {

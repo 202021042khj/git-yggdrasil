@@ -181,5 +181,9 @@
     box-shadow: 3px 3px 0 var(--line-strong);
     opacity: 1;
   }
+  /* 그래프 확대 표시 (오른쪽 아래). 애니메이션 없음 */
+  .graph-zoom { position: absolute; right: 12px; bottom: 12px; z-index: 5; display: inline-flex; background: var(--panel); border: 1px solid var(--line); }
+  .graph-zoom button { min-width: 28px; padding: 2px 8px; border: 0; border-radius: 0; box-shadow: none; background: none; font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+  .graph-zoom #graph-zoom-reset { min-width: 52px; border-inline: 1px solid var(--line); }
   .load-more { position: absolute; left: 12px; bottom: 12px; z-index: 5; border: 1px solid var(--line); box-shadow: none; }
 }
