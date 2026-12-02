@@ -1,6 +1,9 @@
 <div align="center">
 
-<img src="docs/assets/logo.svg" width="112" alt="Yggdrasil 로고" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg" />
+  <img src="docs/assets/logo.svg" width="128" alt="Yggdrasil 로고" />
+</picture>
 
 # Yggdrasil
 
@@ -31,9 +34,9 @@
 
 ## ✨ 왜 Yggdrasil 인가요
 
-> git 은 나무예요. 그렇다면 *손으로 만질 수* 있어야 하죠.
+> git 은 나무예요. 그렇다면 손으로 만질 수 있어야 하죠.
 
-- **🌳 치지 말고 끌어 놓으세요.** 커밋을 브랜치에 놓으면 옮기거나 복사하고, 브랜치를 다른 브랜치에 놓으면 merge 나 rebase 를 해요. 손을 떼기 *전에* 결과가 미리 그려져요.
+- **🌳 치지 말고 끌어 놓으세요.** 커밋을 브랜치에 놓으면 옮기거나 복사하고, 브랜치를 다른 브랜치에 놓으면 merge 나 rebase 를 해요. 손을 떼기 전에 결과가 미리 그려져요.
 - **🛟 처음부터 안전하게.** 히스토리 조작은 `git merge-tree` 로 작업 폴더를 건드리지 않고 계산해요. 충돌이 날 것 같으면 **아무것도 바꾸지 않고** 어떤 파일인지 알려 줘요.
 - **↩️ 전부 되돌릴 수 있어요.** 모든 조작이 실제로 실행한 git 명령과 함께 기록되고, <kbd>⌘Z</kbd> · <kbd>⇧⌘Z</kbd> 로 앞뒤로 오갈 수 있어요.
 - **🎓 쓰면서 git 을 배워요.** 놓을 자리와 메뉴마다 진짜 명령(`git cherry-pick …`, `git rebase --onto …`)이 보여요. 언제든 터미널에 그대로 쓸 수 있어요.
@@ -60,7 +63,7 @@
 
 **macOS (15 Sequoia 이상)**
 1. 앱을 열어요. "Yggdrasil"이(가) 열리지 않았습니다 창이 뜨면 **완료** 를 눌러요 (휴지통으로 옮기지 마세요).
-2. **시스템 설정 › 개인정보 보호 및 보안** 을 열고, 아래 *보안* 항목에서 Yggdrasil 옆 **그래도 열기** 를 눌러요.
+2. **시스템 설정 › 개인정보 보호 및 보안** 을 열고, 아래 **보안** 항목에서 Yggdrasil 옆 **그래도 열기** 를 눌러요.
 3. 암호나 Touch ID 로 확인해요. 그다음부터는 그냥 열려요.
 
 "손상되었기 때문에 열 수 없습니다" 가 뜨면 한 번만 실행하세요.
@@ -86,10 +89,28 @@ xattr -dr com.apple.quarantine /Applications/Yggdrasil.app
 <td width="50%" valign="top">
 
 ### 끌어 놓아 히스토리 고치기
-커밋을 브랜치 이름표에 끌어 놓고, 뜨는 메뉴에서 **옮기기**, **복사 (cherry-pick)**, **합치기** 중에 골라요. 결과 그래프가 미리 그려지고, 실행할 git 명령도 함께 보여요.
+커밋을 브랜치 이름표로 끌어요. 놓을 수 있는 곳마다 표시가 뜨고, 손을 떼기 전에 결과 그래프와 실행할 git 명령이 미리 보여요.
 
 </td>
 <td width="50%"><img src="docs/assets/ko/drag.jpg" alt="커밋을 끌면 결과가 미리 그려지는 모습" /></td>
+</tr>
+<tr>
+<td><img src="docs/assets/ko/menu.jpg" alt="놓은 자리에 뜨는 옮기기 · 복사 · 합치기 메뉴와 git 명령" /></td>
+<td valign="top">
+
+### 놓은 뒤 고르는 메뉴
+할 수 있는 일이 여러 가지면 손을 뗀 자리에 메뉴가 떠요. 항목마다 실행될 git 명령이 적혀 있어요. 숫자 키로 고르거나 <kbd>Esc</kbd> 로 취소해요.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### 모든 조작은 기록되고 되돌릴 수 있어요
+실행 기록에 조작마다 실제 git 명령이 남아요. <kbd>⌘Z</kbd> 로 한 단계씩 되돌리고 <kbd>⇧⌘Z</kbd> 로 다시 실행해요. 이전 브랜치 위치는 <code>refs/yggdrasil/backup/</code> 에 보관돼요.
+
+</td>
+<td><img src="docs/assets/ko/result.jpg" alt="cherry-pick 뒤 실행 기록, 되돌리기 준비" /></td>
 </tr>
 <tr>
 <td><img src="docs/assets/ko/rebase.jpg" alt="커밋 정리 창" /></td>

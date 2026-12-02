@@ -28,7 +28,7 @@
     margin: 8px 0;
     background: var(--bg);
     user-select: all;
-    border-radius: 0;
-    border: 2px solid var(--line-strong);
+    border-radius: var(--r-sm);
+    border: 1px solid var(--line);
   }
 }

@@ -19,9 +19,9 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) 380px;
     background: var(--chrome);
-    border-top: 2px solid var(--line-strong);
+    border-top: 1px solid var(--line);
     min-height: 56px;
   }
-  .trash { padding: 10px; display: flex; gap: 6px; align-items: center; justify-content: center; border-left: 2px solid var(--line-strong); }
+  .trash { padding: 10px; display: flex; gap: 6px; align-items: center; justify-content: center; border-left: 1px solid var(--line); }
   .trash.drop-hover { color: var(--danger); background: var(--danger-bg); }
 }

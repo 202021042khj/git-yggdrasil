@@ -1,81 +1,102 @@
-/* 디자인 토큰: 색 · 글꼴 · 간격 · 모서리 (Figma "App · Foundations"). 어둡게가 기본, 밝게는 시스템 설정을 따른다. */
+/* 디자인 토큰 v2: 색 · 글꼴 · 간격 · 모서리 · 그림자 (Figma "v2 · Foundations" · 변수 컬렉션 "App v2"). 어둡게가 기본, 밝게는 시스템 설정을 따른다.
+   primary = 페트롤·틸, 회색 = 중성 회색, 떠 있는 판은 테두리 대신 부드러운 그림자. 글꼴은 Pretendard · JetBrains Mono (로컬 번들, base.css). */
 @layer tokens {
   :root {
     color-scheme: dark;
-    --bg: #1c1b19;
-    --panel: #31302c;
-    --chrome: #31302c; /* 상단바·사이드바·상세·하단: 그래프(bg)보다 한 톤 물러난 패널 */
-    --panel-2: #4a4742;
-    --hover: #4a4742;
-    --line: #4a4742;
-    --line-strong: #a19d95;
-    --text: #fbf7f1;
-    --muted: #a19d95;
-    --faint: #7f7b73;
-    --accent: #a2c9ab;
-    --accent-bg: #2d4a36;
-    --tag: #e4c7a3;
-    --tag-bg: #654529;
-    --on-accent: #1c1b19;
-    --ok: #84b590;
-    --danger: #eba48c;
-    --danger-bg: #5a2617;
-    --warn: #d8af80;
-    --shadow: 4px 4px 0 var(--line-strong);
-    --lane-1: #a2c9ab;
-    --lane-2: #e4c7a3;
-    --lane-3: #a9bccb;
-    --lane-4: #e09a80;
-    --lane-5: #c7a6be;
-    --lane-6: #c2cc9a;
-    --lane-remote: #7f7b73;
-    --lane-anon: #625f58;
-    --on-lane: #1c1b19;
-    --font-ui: "IBM Plex Sans", "IBM Plex Sans KR", "Apple SD Gothic Neo", system-ui, sans-serif;
-    --font-code: "JetBrains Mono", ui-monospace, Menlo, monospace;
-    --font-brand: "Playfair Display", Georgia, serif;
+    --bg: #18181b;
+    --panel: #27272a;
+    --chrome: #1f1f22;
+    --panel-2: #27272a;
+    --hover: #3f3f46;
+    --line: #3f3f46;
+    --line-strong: #71717a;
+    --text: #fafafa;
+    --muted: #a1a1aa;
+    --faint: #a1a1aa;
+    --accent: #5aa9c4; /* primary 400 */
+    --accent-bg: #183d49; /* primary 800 */
+    --on-accent: #102a32; /* primary 900 */
+    --focus: #92c3d3; /* primary 300 */
+    --tag: #b3bfcf;
+    --tag-bg: #293341;
+    --ok: #34c77b;
+    --ok-bg: #12301f;
+    --danger: #ff7a5c;
+    --danger-bg: #3a1a12;
+    --warn: #ffb114;
+    --shadow: 0 8px 24px rgb(0 0 0 / 0.4), 0 1px 2px rgb(0 0 0 / 0.3);
+    --lane-1: #5aa9c4;
+    --lane-2: #a799ff;
+    --lane-3: #f08fb8;
+    --lane-4: #fb923c;
+    --lane-5: #34c77b;
+    --lane-6: #b3bfcf;
+    --lane-remote: #71717a;
+    --lane-anon: #52525b;
+    --on-lane: #18181b;
+    /* 로고 까마귀 (Figma Logo/v2/Raven-A · Dark): 윗부리가 더 밝고 눈은 흰색 */
+    --raven-1: #92c3d3;
+    --raven-2: #5aa9c4;
+    --raven-3: #3a87a1;
+    --raven-4: #2b6173;
+    --raven-beak-up: #92c3d3;
+    --raven-beak-low: #2b6173;
+    --raven-eye: #ffffff;
+    --font-ui: "Pretendard Variable", Pretendard, system-ui, sans-serif;
+    --font-code: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, Menlo, monospace;
+    --font-brand: "Pretendard Variable", Pretendard, system-ui, sans-serif;
     --fs-sm: 12px;
     --fs-md: 13.5px;
     --fs-lg: 15px;
-    --r-sm: 0;
-    --r-md: 0;
+    --r-sm: 6px;
+    --r-md: 10px;
     --r-pill: 999px;
     --dur-micro: 120ms;
     --dur-short: 180ms;
-    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
   }
   @media (prefers-color-scheme: light) {
     :root {
-        color-scheme: light;
-        --bg: #fbf7f1;
-        --panel: #ffffff;
-        --chrome: #f1ebe1;
-        --panel-2: #f6ede0;
-        --hover: #e8e1d5;
-        --line: #dcdad5;
-        --line-strong: #4a4742;
-        --text: #1c1b19;
-        --muted: #625f58;
-        --faint: #a19d95;
-        --accent: #3e6649;
-        --accent-bg: #dfede2;
-        --tag: #8a5f38;
-        --tag-bg: #eedcc4;
-        --on-accent: #fbf7f1;
-        --ok: #50825d;
-        --danger: #a8492f;
-        --danger-bg: #f7e1d8;
-        --warn: #ad7a49;
-        --shadow: 4px 4px 0 var(--line-strong);
-        --lane-1: #679e75;
-        --lane-2: #c99561;
-        --lane-3: #6e8597;
-        --lane-4: #c27358;
-        --lane-5: #a07f97;
-        --lane-6: #8a9a5b;
-        --lane-remote: #a19d95;
-        --lane-anon: #c2bfb8;
-        --on-lane: #1c1b19;
-      }
+      color-scheme: light;
+      --bg: #fafafa;
+      --panel: #ffffff;
+      --chrome: #f4f4f5;
+      --panel-2: #f4f4f5;
+      --hover: #e4e4e7;
+      --line: #e4e4e7;
+      --line-strong: #a1a1aa;
+      --text: #18181b;
+      --muted: #52525b;
+      --faint: #a1a1aa;
+      --accent: #2b6173; /* primary 600 — 흰 글자 6.86:1 */
+      --accent-bg: #e0ecf0; /* primary 100 */
+      --on-accent: #ffffff;
+      --focus: #2b6173;
+      --tag: #3d4c60;
+      --tag-bg: #e2e7ed;
+      --ok: #0c6132;
+      --ok-bg: #f3fbf7;
+      --danger: #de3412;
+      --danger-bg: #fdefec;
+      --warn: #ad6e00;
+      --shadow: 0 8px 24px rgb(24 24 27 / 0.12), 0 1px 2px rgb(24 24 27 / 0.06);
+      /* 로고 까마귀 (Light): 윗부리가 더 어둡고 눈은 흰색 */
+      --raven-1: #5aa9c4;
+      --raven-2: #2b6173;
+      --raven-3: #214f5e;
+      --raven-4: #183d49;
+      --raven-beak-up: #102a32;
+      --raven-beak-low: #3a87a1;
+      --raven-eye: #ffffff;
+      --lane-1: #2b6173;
+      --lane-2: #6b53ff;
+      --lane-3: #c2417a;
+      --lane-4: #c2410c;
+      --lane-5: #0f8a5f;
+      --lane-6: #8497b2;
+      --lane-remote: #a1a1aa;
+      --lane-anon: #d4d4d8;
+      --on-lane: #ffffff;
+    }
   }
 }

@@ -27,7 +27,7 @@
   .filter-summary { margin-left: auto; }
   #graph .node.dim { opacity: 0.22; }
   .fb-row:hover { background: var(--hover); }
-  .fb-row input { margin: 0; accent-color: var(--accent); }
+  .fb-row input { margin: 0; accent-color: var(--tag); }
   .fb-pop {
     position: absolute;
     top: calc(100% + 4px);
@@ -38,8 +38,8 @@
     overflow: auto;
     padding: 6px;
     background: var(--panel);
-    border: 2px solid var(--line-strong);
-    border-radius: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
     box-shadow: var(--shadow);
   }
 }

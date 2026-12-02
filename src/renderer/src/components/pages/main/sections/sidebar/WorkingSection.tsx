@@ -1,6 +1,6 @@
 import "./WorkingSection.css";
 
-import { useRef, type KeyboardEvent, type MouseEvent, type ReactElement } from "react";
+import { useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactElement } from "react";
 
 import Icon, { type IconName } from "@/components/common/Icon";
 import { toast } from "@/components/ui/toastUtils";
@@ -9,6 +9,64 @@ import { store } from "@/app/store";
 import { isError, preview } from "@/model/preview";
 import { t } from "@shared/i18n/i18n";
 import type { UseMainLogicResult } from "@/hooks/useMainLogic";
+import { WORK_TREE_H_KEY } from "@/constants/storage";
+
+// 파일 목록 높이 범위(px). 손잡이를 위로 끌면 작업 영역이 커진다
+const TREE_H_MIN = 120;
+const TREE_H_MAX = () => Math.round(window.innerHeight * 0.7);
+const clampTreeH = (h: number) => Math.min(TREE_H_MAX(), Math.max(TREE_H_MIN, Math.round(h)));
+const readTreeH = (): number | null => {
+  try {
+    const v = Number(localStorage.getItem(WORK_TREE_H_KEY));
+    return Number.isFinite(v) && v > 0 ? clampTreeH(v) : null;
+  } catch {
+    return null;
+  }
+};
+const saveTreeH = (h: number) => {
+  try { localStorage.setItem(WORK_TREE_H_KEY, String(h)); } catch { /* 저장 못 해도 동작에는 지장 없음 */ }
+};
+
+/** 사이드바 분할 손잡이: 작업 영역 위의 가로 막대. 끌거나 ↑↓ 키로 파일 목록 높이를 바꾼다 */
+const SplitHandle = ({ height, onChange }: { height: number; onChange: (h: number) => void }): ReactElement => {
+  const start = useRef<{ y: number; h: number } | null>(null);
+  const down = (e: PointerEvent<HTMLDivElement>) => {
+    start.current = { y: e.clientY, h: height };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+  const move = (e: PointerEvent<HTMLDivElement>) => {
+    if (start.current) onChange(clampTreeH(start.current.h - (e.clientY - start.current.y)));
+  };
+  const up = () => {
+    if (start.current) saveTreeH(height);
+    start.current = null;
+  };
+  const key = (e: KeyboardEvent<HTMLDivElement>) => {
+    const d = e.key === "ArrowUp" ? 24 : e.key === "ArrowDown" ? -24 : 0;
+    if (!d) return;
+    e.preventDefault();
+    const h = clampTreeH(height + d);
+    onChange(h);
+    saveTreeH(h);
+  };
+  return (
+    <div
+      className="split-handle"
+      role="separator"
+      aria-orientation="horizontal"
+      aria-label={t("wk.resize")}
+      aria-valuenow={height}
+      aria-valuemin={TREE_H_MIN}
+      aria-valuemax={TREE_H_MAX()}
+      tabIndex={0}
+      onPointerDown={down}
+      onPointerMove={move}
+      onPointerUp={up}
+      onPointerCancel={up}
+      onKeyDown={key}
+    />
+  );
+};
 
 interface TreeNode {
   name: string;
@@ -54,6 +112,8 @@ const toggleFolder = (path: string) => {
 const WorkingSection = ({ ui, repo }: UseMainLogicResult) => {
   // 메시지 칸은 드래그(interactions/drag) 도 읽고 비우므로 DOM 값을 그대로 쓴다
   const msgRef = useRef<HTMLTextAreaElement>(null);
+  // 처음에는 예전 기본값(화면 높이의 42%)
+  const [treeH, setTreeH] = useState(() => readTreeH() ?? clampTreeH(window.innerHeight * 0.42));
   const w = repo.working;
   const staged = new Set(w.staged), unstaged = new Set(w.unstaged);
   const changed = new Set([...w.staged, ...w.unstaged]);
@@ -157,6 +217,7 @@ const WorkingSection = ({ ui, repo }: UseMainLogicResult) => {
 
   return (
     <>
+      <SplitHandle height={treeH} onChange={setTreeH} />
       <h3>{t("target.working")}</h3>
       <div id="working" className="working-card" data-drop="working">
         <textarea id="commit-msg" ref={msgRef} rows={2} aria-label={t("drag.commitMsg")} placeholder={t("wk.msgPlaceholder")} onKeyDown={handleMsgKey} />
@@ -168,7 +229,7 @@ const WorkingSection = ({ ui, repo }: UseMainLogicResult) => {
             <input type="checkbox" id="only-changed" checked={ui.onlyChanged} onChange={(e) => store.update({ onlyChanged: e.target.checked })} /> {t("wk.onlyChanged")}
           </label>
         </div>
-        <div id="file-tree" className="file-tree">{rows}</div>
+        <div id="file-tree" className="file-tree" style={{ maxHeight: treeH }}>{rows}</div>
         <p className="muted hint">{t("wk.hint")}</p>
       </div>
     </>

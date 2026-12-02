@@ -96,3 +96,23 @@ YGG_SMOKE=/path/to/repo YGG_SHOT=/tmp/shot.png npx electron .
 # 화면 언어 지정: YGG_LANG=en (또는 ko)
 ```
 
+
+## 화면 자료 캡처 (`scripts/capture/`)
+
+README · 랜딩 페이지에 쓰는 스크린샷을 다시 찍는 도구입니다. 장면마다 임시 HOME · 전역 git 설정(`GIT_CONFIG_GLOBAL`, `GIT_CONFIG_NOSYSTEM`) · 앱 프로필(`YGG_PROFILE`)을 새로 만들고, 고정된 작성자 · 날짜로 데모 저장소(acme-web: main · feature/login · feature/search · release/1.0 · 태그 · merge · origin 추적 브랜치 · stash · stage 된/안 된 변경)를 만든 뒤, Electron 프로세스를 하나씩 띄워 찍습니다. 실제 키체인 · 설정 · git 설정은 건드리지 않습니다.
+
+```bash
+npm run capture:shots        # 빌드 후 영어 · 밝은 테마 → .capture-out/en/
+npm run capture:shots:ko     # 한국어 → .capture-out/ko/
+npm run capture:demo         # 영어 시연 영상 → .capture-out/en/demo.mp4 · poster.png · demo.gif (ffmpeg 필요, gifski 있으면 GIF 에 사용)
+npm run build && node scripts/capture/shots.mjs en .capture-out/en --theme dark --only drag,menu
+# CAPTURE_DATE=2026-12-01 로 기준 날짜를 고정하면 다른 날 찍어도 해시 · "1 week ago" 가 같다 (없으면 오늘)
+```
+
+- 장면: `overview` · `dark`(항상 어두운 테마) · `drag` · `menu` · `result` · `diff` · `conflict` · `rebase` · `search` — README 의 `docs/assets/<lang>/*.jpg` 이름과 같습니다.
+- 창은 1280×800, 2배율(`--force-device-scale-factor=2`)로 찍고, 기능이 보이는 요소의 사각형(`getBoundingClientRect`)에 여백을 두어 16:10 으로 자른 뒤 1600×1000 PNG + JPG(품질 85)로 남깁니다. 좌표를 손으로 적지 않으므로 레이아웃이 바뀌어도 따라갑니다.
+- 영어 캡처는 화면에 남은 한글을 `report.json` 의 `hangul` 에 적습니다.
+- `.capture-out/` 은 git 에 올리지 않습니다. 결과를 확인한 뒤 `docs/assets/<lang>/` · 랜딩 `public/media/<lang>/` 로 옮깁니다.
+- `overview` · `dark` 는 확대를 72% 아래로 줄이지 않고 HEAD(오른쪽 끝)에 맞춰 스크롤합니다(왼쪽 끝은 잘릴 수 있음).
+- 시연 영상(`demo.mjs`): 커밋 고르기 → `test(login): add form tests` 를 release/1.0 이름표로 끌기(놓을 곳 · 미리보기 · 명령 말풍선) → 메뉴에서 Copy(cherry-pick) → 활동 기록 → ⌘Z 되돌리기 → ⌘K 검색. 포인터는 부드러운 곡선으로 움직이고 페이지 안에 커서를 그립니다. 화면은 CDP `Page.startScreencast` 로 이어서 받고, 받은 시각대로 30fps 로 맞춰 ffmpeg 로 묶습니다(H.264 · yuv420p · faststart · 1600 너비, GIF 880 너비 · 12fps). ffmpeg 가 없으면 프레임(`demo-frames/`)과 묶는 명령만 남깁니다. 카메라: 돌리는 동안 포인터 자리와 확대 구간(`cam(배율, 대상)`: 커밋 고르기 1.6 · 끌기와 메뉴 1.8 따라가기 · 활동 기록 1.7 · ⌘Z 1.0 · ⌘K 1.5)을 시각과 함께 적고, 출력 눈금마다 임계 감쇠 스프링(약 0.7s)으로 배율 · 가운데를 옮겨 원본(2560×1600)을 16:10 으로 잘라 1600×1000 으로 줄입니다(Electron `nativeImage`). 따라가기는 데드존으로 떨림을 막고 창 밖으로 나가지 않게 막습니다. 처음 · 끝은 1.0, 포스터는 확대 전 첫 프레임. `--no-camera` 는 예전처럼 창 전체. `--keep-frames` 로 프레임을 남기고, 결과 수치는 `demo-report.json` 에 적습니다.
+- 창이 화면보다 크면 맞추지 못하고 멈춥니다(작은 화면에서는 `lib.mjs` 의 `WIN` 을 줄입니다).
