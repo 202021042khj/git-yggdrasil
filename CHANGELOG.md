@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.1](https://github.com/202021042khj/git-yggdrasil/compare/v0.5.0...v0.5.1) (2026-12-02)
+
+
+### Bug fixes
+
+* keep font files out of data: URIs so the CSP allows them ([1428e2c](https://github.com/202021042khj/git-yggdrasil/commit/1428e2cbbcdffb81380faa8a686d3b21ef5eada7))
+* keep font files out of data: URIs so the CSP allows them ([64a4326](https://github.com/202021042khj/git-yggdrasil/commit/64a43264777b83b6f1e04d98d295ca720f892ae5))
+
 ## [0.5.0](https://github.com/202021042khj/git-yggdrasil/compare/v0.4.0...v0.5.0) (2026-12-02)
 
 
