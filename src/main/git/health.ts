@@ -1,4 +1,5 @@
 // git 을 쓸 수 있는지 (설치 · Xcode 라이선스 · 버전) 와, 폴더를 저장소로 열 수 있는지 원인까지 가린다
+import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { gitProbe } from "@/git/cli";
@@ -35,7 +36,10 @@ export async function findRepo(dir: string): Promise<RepoLocation> {
   if (health.error) return { error: { ...health.error, path: dir } };
   const r = await gitProbe(dir, ["rev-parse", "--show-toplevel"]);
   if (r.code === 0 && r.stdout.trim()) return { root: r.stdout.trim() };
-  const code = classifyGitError({ spawnCode: r.spawnCode, exitCode: r.code, stderr: r.stderr, timedOut: r.timedOut });
+  let code = classifyGitError({ spawnCode: r.spawnCode, exitCode: r.code, stderr: r.stderr, timedOut: r.timedOut });
+  // 폴더에 .git(폴더나 gitdir 파일)이 있는데 git 이 못 연다면 문구와 상관없이 손상된 저장소다.
+  // (gitdir 이 없는 곳을 가리킬 때 git 버전 · OS 마다 오류 문구가 달라 문구만으로는 못 가른다)
+  if ((code === "NOT_A_REPO" || code === "UNKNOWN") && fs.existsSync(path.join(dir, ".git"))) code = "REPO_CORRUPT";
   if (code === "NOT_A_REPO") return { notGit: true };
   // git 은 방금 실행됐으니 여기서의 ENOENT 는 폴더(cwd)가 사라진 것
   if (code === "GIT_NOT_FOUND") return { error: { code: "UNKNOWN", detail: r.stderr || `ENOENT: ${dir}`, path: path.resolve(dir) } };
