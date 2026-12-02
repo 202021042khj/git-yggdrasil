@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.6.0](https://github.com/202021042khj/git-yggdrasil/compare/v0.5.1...v0.6.0) (2026-12-02)
+
+
+### Features
+
+* classify git failures and show a dedicated error screen ([af6d48c](https://github.com/202021042khj/git-yggdrasil/commit/af6d48ce91bdcdc4194f8f56c4965dce7c32d9ce))
+* classify git failures and show a dedicated error screen ([70d342f](https://github.com/202021042khj/git-yggdrasil/commit/70d342fb33b6966f6e758676c3b478d334559f38))
+
+
+### Bug fixes
+
+* treat a folder with an unreadable .git as a broken repository ([0d056f7](https://github.com/202021042khj/git-yggdrasil/commit/0d056f77e83134c4418a43f206b0a927523c72dc))
+
 ## [0.5.1](https://github.com/202021042khj/git-yggdrasil/compare/v0.5.0...v0.5.1) (2026-12-02)
 
 
