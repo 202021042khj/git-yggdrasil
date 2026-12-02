@@ -10,6 +10,7 @@ const gitApi: GitApi = {
   pickDir: (title) => ipcRenderer.invoke("repo:pickDir", title),
   clone: (url, retry) => ipcRenderer.invoke("repo:clone", url, retry),
   read: () => ipcRenderer.invoke("repo:read"),
+  health: (force) => ipcRenderer.invoke("git:health", force),
   init: () => ipcRenderer.invoke("repo:init"),
   more: () => ipcRenderer.invoke("repo:more"),
   diff: (file, commit, opts) => ipcRenderer.invoke("repo:diff", { file, commit, opts }),

@@ -1,4 +1,5 @@
 // 저장소 상태: 메인 프로세스가 git 에서 읽어 화면으로 보내는 모양
+import type { GitErrorCode } from "@shared/gitErrors";
 
 export interface Commit {
   id: string;
@@ -137,4 +138,24 @@ export interface RepoState {
   lfs?: LfsInfo;
   /** 연 폴더가 아직 git 저장소가 아니다 (화면이 "git 시작하기"를 보여 준다. 나머지 값은 비어 있다) */
   notGit?: boolean;
+  /** 저장소를 읽지 못했다 (git 실행 실패 · 권한 · 손상 등). 화면이 원인별 안내를 보여 준다. 나머지 값은 비어 있다 */
+  error?: RepoError;
+}
+
+/** git 이 실패한 원인 (코드는 shared/gitErrors.ts) */
+export interface RepoError {
+  code: GitErrorCode;
+  /** git 이 남긴 원문 (stderr, 앞뒤 공백 제거) */
+  detail: string;
+  /** 연 폴더 */
+  path: string;
+  /** 알아낸 git 버전 (GIT_TOO_OLD 일 때) */
+  version?: string;
+}
+
+/** 앱 시작 때 git 을 쓸 수 있는지 (git --version) */
+export interface GitHealth {
+  ok: boolean;
+  version: string | null;
+  error?: RepoError;
 }

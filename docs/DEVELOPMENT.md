@@ -53,6 +53,13 @@ npm run dist:mac # 배포용 .dmg (docs/RELEASE.md)
 
 인증: 시스템의 git 자격 증명 도우미와 SSH 에이전트를 그대로 씁니다. 비밀번호 입력이 필요하면 멈추지 않고 실패로 알립니다.
 
+## git 실패 원인 안내
+
+- 원인 코드는 `src/shared/gitErrors.ts` (`GIT_ERROR_CODES`, 최소 버전 `MIN_GIT_VERSION` = 2.38, 코드별 복사용 명령). 문구는 i18n 의 `ge.<코드>.title · desc · fix`.
+- 분류는 `src/main/git/errors.ts` 의 `classifyGitError({ spawnCode, exitCode, stderr, timedOut })` 한 곳. `remoteErrors.ts` 와 `execute.ts` 의 안내(hint)도 이 규칙을 쓴다. 새 원인은 `RULES` 에 정규식을 더하고 `tests/main/gitErrors.test.ts` 표에 stderr 표본을 넣는다.
+- `src/main/git/health.ts`: `gitHealth()` (git --version — 없음 · Xcode 라이선스 · 명령어 도구 · 낡은 버전), `findRepo()` ("저장소 아님" 과 "git 실패" 구분). `readRepo` 는 `NOT_A_REPO` 일 때만 `notGit`, 그 밖의 실패는 `error: { code, detail, path }`.
+- 화면: `shell/GitErrorSection` (원인 · 해결 방법 · 복사할 명령 · git 원문 · 다시 시도 · 다른 폴더). 시작 화면도 git 점검이 실패하면 이 화면을 보여 준다. 전역 설정 변경(safe.directory)이나 index.lock 삭제는 앱이 하지 않고 명령만 보여 준다.
+
 ## GitHub 연동
 
 - 상단 **GitHub 로그인** → 브라우저에서 코드 입력·승인 (Device Flow, OAuth App `Ov23liCTALlDkudn2YA3`, 권한 `repo read:user`)

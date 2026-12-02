@@ -10,6 +10,7 @@ import { patchText } from "@/git/ops/patchOps";
 import { authUrlFromError, forgetCredential, saveCredential, systemHelper } from "@/git/credential";
 import { explainRemoteError, hintText } from "@/git/remoteErrors";
 import { fileDiff } from "@/git/diff";
+import { gitHealth } from "@/git/health";
 import { loadMore, readRepo } from "@/git/readRepo";
 import { gitAuth } from "@/github/auth";
 import { currentRoot, getWindow, openRepo, requireRoot } from "@/repo/session";
@@ -112,6 +113,7 @@ export function registerRepoIpc(): void {
   });
   handle("cred:forget", (_e, url: string) => forgetCredential(currentRoot(), url));
 
+  handle("git:health", (_e, force?: boolean) => gitHealth(!!force));
   handle("repo:read", () => {
     const root = currentRoot();
     return root ? readRepo(root) : null;

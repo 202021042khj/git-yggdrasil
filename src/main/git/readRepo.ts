@@ -1,10 +1,11 @@
 // 저장소 상태 읽기: 커밋 그래프, ref, 작업 영역, stash, 원격, 태그, 진행 중 작업
 import { readLfs, readSubmodules, readWorktrees } from "@/git/extras";
 import path from "node:path";
-import { git, repoRoot } from "@/git/cli";
+import { git } from "@/git/cli";
+import { findRepo } from "@/git/health";
 import { readBisectState, readOpState } from "@/git/opState";
 import { readStatus } from "@/git/status";
-import type { Commit, RemoteInfo, RepoState, StashEntry, TagInfo } from "@shared/types/repo";
+import type { Commit, RemoteInfo, RepoError, RepoState, StashEntry, TagInfo } from "@shared/types/repo";
 
 /** 처음 불러오는 커밋 수. "더 불러오기" 로 저장소마다 늘릴 수 있다 */
 export const PAGE_SIZE = 400;
@@ -118,9 +119,14 @@ export const notGitState = (dir: string): RepoState => ({
   working: { staged: [], unstaged: [], conflicted: [] }, stash: [], op: null,
 });
 
+/** 저장소를 읽지 못한 폴더: 빈 상태에 원인을 붙여 화면이 오류 안내를 보여 주게 한다 */
+export const errorState = (dir: string, error: RepoError): RepoState => ({ ...notGitState(dir), notGit: undefined, error });
+
 export async function readRepo(dir: string): Promise<RepoState> {
-  const root = await repoRoot(dir);
-  if (!root) return notGitState(dir);
+  const found = await findRepo(dir);
+  if ("notGit" in found) return notGitState(dir);
+  if ("error" in found) return errorState(dir, found.error);
+  const { root } = found;
   const [{ commits, truncated }, totalOut] = await Promise.all([
     readCommits(root, limitOf(root)),
     git(root, ["rev-list", "--count", "--branches", "--remotes", "--tags", "HEAD"], { allowFail: true }),
