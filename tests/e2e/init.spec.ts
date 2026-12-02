@@ -28,3 +28,30 @@ test("git 저장소가 아닌 폴더를 열고 git 시작하기", async () => {
     await close(c);
   }
 });
+
+test("git 이 실패하는 폴더(.git 이 없는 곳을 가리킴)는 'git 시작하기' 가 아니라 오류 안내를 보여 주고, 고치면 다시 시도로 열린다", async () => {
+  const c = await launch();
+  try {
+    const broken = path.join(c.tmp, "broken");
+    fs.mkdirSync(broken);
+    fs.writeFileSync(path.join(broken, ".git"), `gitdir: ${path.join(c.tmp, "gone")}\n`);
+
+    await c.page.evaluate((dir) => (globalThis as unknown as { __yggDebug: { openRepo(d: string): Promise<void> } }).__yggDebug.openRepo(dir), broken);
+    const panel = c.page.locator("#git-error");
+    await expect(panel).toBeVisible();
+    await expect(c.page.locator("#init-repo")).toHaveCount(0);
+    await expect(panel).toHaveAttribute("data-code", "REPO_CORRUPT");
+    await expect(panel.locator("[role=alert]")).toContainText("손상");
+    await expect(panel.locator(".git-error-cmd code")).toContainText("fsck");
+    await expect(c.page.locator("#git-error-title")).toBeFocused();
+    await c.page.screenshot({ path: path.join(process.env.YGG_SHOTS || c.tmp, "git-error.png") });
+
+    // 고친 뒤(여기선 .git 파일을 지워 평범한 폴더로) 다시 시도 → "git 시작하기" 화면
+    fs.rmSync(path.join(broken, ".git"));
+    await c.page.locator("#git-error-retry").click();
+    await expect(panel).toBeHidden();
+    await expect(c.page.locator("#init-repo")).toBeVisible();
+  } finally {
+    await close(c);
+  }
+});

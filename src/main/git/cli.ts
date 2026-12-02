@@ -63,6 +63,29 @@ export function gitRaw(cwd: string, args: string[], { env = {}, timeout = 30000 
   });
 }
 
+export interface ProbeResult extends RawResult {
+  /** 실행 자체가 실패한 경우 (ENOENT: git 이 없다 등) */
+  spawnCode: string | null;
+  timedOut: boolean;
+}
+
+/** 실패 원인을 가려야 하는 호출: 종료 코드 · stderr · 실행 오류를 모두 돌려준다 (던지지 않는다) */
+export function gitProbe(cwd: string, args: string[], { env = {}, timeout = 30000 }: GitOptions = {}): Promise<ProbeResult> {
+  return new Promise((resolve) => {
+    execFile("git", args, { cwd, timeout, maxBuffer: MAX_BUFFER, env: { ...process.env, ...BASE_ENV, ...env } }, (err, stdout, stderr) => {
+      const code = err ? (err as NodeJS.ErrnoException & { code?: unknown }).code : 0;
+      resolve({
+        code: typeof code === "number" ? code : err ? -1 : 0,
+        spawnCode: typeof code === "string" ? code : null,
+        timedOut: !!err?.killed,
+        stdout: stdout || "",
+        stderr: (stderr || "").trim(),
+      });
+    });
+  });
+}
+
+/** 폴더가 속한 저장소의 맨 위. 저장소가 아니거나 git 이 실패하면 null (원인이 필요하면 findRepo) */
 export async function repoRoot(dir: string): Promise<string | null> {
   const out = await git(dir, ["rev-parse", "--show-toplevel"], { allowFail: true });
   return out ? out.trim() : null;

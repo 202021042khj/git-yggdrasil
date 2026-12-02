@@ -1,6 +1,6 @@
 // 메인 ↔ 화면 사이의 API (preload 가 window.gitApi / window.ghApi 로 노출)
 import type { LanguagePref, Locale } from "@shared/i18n/i18n";
-import type { RepoState } from "@shared/types/repo";
+import type { GitHealth, RepoState } from "@shared/types/repo";
 
 /** 화면이 실행을 요청하는 조작 이름 (메인의 git/ops 등록부와 1:1) */
 export type OpName =
@@ -210,6 +210,8 @@ export interface GitApi {
   /** 폴더 고르기 창 (worktree 위치 등). 취소하면 null */
   pickDir(title: string): Promise<string | null>;
   read(): Promise<RepoState | null>;
+  /** git 을 실행할 수 있는지 (설치 · Xcode 라이선스 · 최소 버전). force: 기억한 결과 없이 다시 본다 */
+  health(force?: boolean): Promise<GitHealth>;
   /** 지금 연 폴더(git 저장소가 아닌)에 git init */
   init(): Promise<RepoState>;
   more(): Promise<RepoState | null>;

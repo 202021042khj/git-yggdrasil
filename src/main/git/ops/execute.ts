@@ -5,7 +5,7 @@ import { branchOps } from "@/git/ops/branchOps";
 import { conflictOps, dropStashByOid, storeStash } from "@/git/ops/conflictOps";
 import { createContext, headInfo, redoFile, undoFile, type FileUndo, type OpError, type OpFn } from "@/git/ops/context";
 import { authUrlFromError } from "@/git/credential";
-import { explainRemoteError } from "@/git/remoteErrors";
+import { explainGitError, hintFor, matchesCode } from "@/git/errors";
 import { historyOps } from "@/git/ops/historyOps";
 import { bisecting } from "@/git/opState";
 import { remoteOps } from "@/git/ops/remoteOps";
@@ -126,17 +126,10 @@ export function registerOps(ops: Partial<Record<OpName, OpFn>>): void {
   Object.assign(OPS, ops);
 }
 
-/** git commit 이 서명에 실패한 경우 (gpg-agent·ssh-agent 없음, pinentry 를 띄울 수 없음 등) 안내 */
-function signHint(text: string | undefined): RunResult["hint"] | null {
-  return text && /gpg failed to sign|failed to sign|signing failed|error: (?:gpg|ssh-keygen)|Couldn't (?:load|find) (?:public )?key/i.test(text)
-    ? { title: t("m.signHint.title"), fix: t("m.signHint.fix") } : null;
-}
-
 /** hook 이 막은 경우 안내 (앱이 직접 돌린 hook, 또는 git commit/push 가 돌린 hook) */
 function hookHint(err: OpError & { hook?: string }): RunResult["hint"] | null {
   const text = err.stderr || err.message || "";
-  return err.hook || /hook (?:declined|failed)|pre-commit hook|commit-msg hook|pre-push hook|husky - /i.test(text)
-    ? { title: t("m.hookHint.title"), fix: t("m.hookHint.fix") } : null;
+  return err.hook || matchesCode("HOOK_FAILED", text) ? hintFor("HOOK_FAILED") : null;
 }
 
 export async function execute(root: string, op: OpName, args: unknown[] = [], extra: OpExtra = {}): Promise<RunResult> {
@@ -168,7 +161,7 @@ export async function execute(root: string, op: OpName, args: unknown[] = [], ex
       authUrl: authUrl ?? undefined,
       branch: err.branch,
       error: err.stderr || String(err.message || err),
-      hint: hookHint(err) ?? explainRemoteError(err.stderr || err.message) ?? signHint(err.stderr || err.message) ?? undefined,
+      hint: hookHint(err) ?? explainGitError(err.stderr || err.message) ?? undefined,
     };
   }
 }

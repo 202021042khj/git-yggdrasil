@@ -1,3 +1,4 @@
+import { open } from "@/app/repoSession";
 import { toast } from "@/components/ui/toastUtils";
 import CanvasSection from "@/components/pages/main/sections/canvas/CanvasSection";
 import FilterSection from "@/components/pages/main/sections/canvas/FilterSection";
@@ -14,6 +15,7 @@ import FooterSection from "@/components/pages/main/sections/shell/FooterSection"
 import HelpSection from "@/components/pages/main/sections/shell/HelpSection";
 import OpBannerSection from "@/components/pages/main/sections/shell/OpBannerSection";
 import TopbarSection from "@/components/pages/main/sections/shell/TopbarSection";
+import GitErrorSection from "@/components/pages/main/sections/shell/GitErrorSection";
 import InitRepoSection from "@/components/pages/main/sections/shell/InitRepoSection";
 import WelcomeSection from "@/components/pages/main/sections/shell/WelcomeSection";
 import ExtrasSection from "@/components/pages/main/sections/sidebar/ExtrasSection";
@@ -23,6 +25,13 @@ import SidebarSection from "@/components/pages/main/sections/sidebar/SidebarSect
 import WorkingSection from "@/components/pages/main/sections/sidebar/WorkingSection";
 import { t } from "@shared/i18n/i18n";
 import type { UseMainLogicResult } from "@/hooks/useMainLogic";
+
+/** 오류 화면의 "다시 시도": 같은 폴더를 다시 연다. 아직 실패면 false */
+const reopen = async (root: string): Promise<boolean> => {
+  const r = await window.gitApi.open(root).catch(() => null);
+  if (r) await open(Promise.resolve(r));
+  return !!r && !r.error;
+};
 
 const goto = (id: string) => { if (!revealCommit(id)) toast(t("detail.notLoaded")); };
 
@@ -55,6 +64,7 @@ const DesktopPageContainer = ({ ui, repo, hasRepo }: UseMainLogicResult) => {
       <FooterSection repo={repo} />
       {!hasRepo && <WelcomeSection />}
       {hasRepo && repo.notGit && <InitRepoSection repo={repo} />}
+      {hasRepo && repo.error && <GitErrorSection key={`${repo.error.code}:${repo.error.path}`} error={repo.error} onRetry={() => reopen(repo.root || repo.error?.path || "")} />}
       <HelpSection open={ui.helpOpen} />
       <SearchSection />
       <SettingsSection />

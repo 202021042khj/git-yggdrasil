@@ -1,0 +1,29 @@
+/* GitErrorSection (git 실패 안내) — 시작 화면 카드 위에 원인 · 명령 · 원문. 색과 간격은 styles/tokens.css 변수만 쓴다. */
+@layer components {
+  .git-error-card { max-height: calc(100vh - 32px); overflow: auto; }
+  .git-error-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .git-error-head h1.init-title { margin: 0; font-size: 24px; letter-spacing: -0.02em; }
+  .git-error-head h1:focus { outline: none; } /* 프로그램으로 옮긴 초점 (tabIndex -1) — Tab 으로는 닿지 않는다 */
+  .git-error-icon {
+    flex: none; width: 32px; height: 32px;
+    fill: none; stroke: var(--danger); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  }
+  #git-error .r-path { font-size: 12px; color: var(--muted); word-break: break-all; margin: 0 0 12px; }
+  .git-error-desc { margin: 0 0 8px; }
+  .git-error-version { margin: 0 0 8px; font-family: var(--font-code); font-size: 12px; color: var(--warn); }
+  .git-error-fix { margin: 0 0 12px; color: var(--muted); }
+  .git-error-cmds h2 { margin: 0 0 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
+  .git-error-cmds ul { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; }
+  .git-error-cmd {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--bg); border: 1px solid var(--line); padding: 6px 6px 6px 10px;
+  }
+  .git-error-cmd code { flex: 1; min-width: 0; font-family: var(--font-code); font-size: 12px; word-break: break-all; user-select: text; }
+  .git-error-copy { flex: none; font-size: 12px; padding: 2px 10px; }
+  .git-error-raw { margin: 0 0 4px; font-size: 12px; color: var(--muted); }
+  .git-error-raw pre {
+    margin: 6px 0 0; padding: 8px; max-height: 160px; overflow: auto;
+    background: var(--bg); border: 1px solid var(--line);
+    font-family: var(--font-code); white-space: pre-wrap; word-break: break-all; user-select: text;
+  }
+}
