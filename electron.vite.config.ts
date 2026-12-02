@@ -15,5 +15,7 @@ export default defineConfig({
   renderer: {
     plugins: [react()],
     resolve: { alias: { "@": resolve(import.meta.dirname, "src/renderer/src"), ...shared } },
+    // 글꼴은 작아도 data: 로 넣지 않는다 (CSP font-src 'self' 가 data: 글꼴을 막는다). 나머지는 기본(4KB 미만 인라인)
+    build: { assetsInlineLimit: (file: string) => (/\.(woff2?|ttf|otf)$/i.test(file) ? false : undefined) },
   },
 });
