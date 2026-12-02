@@ -9,7 +9,6 @@
   #graph .bg { fill: var(--bg); }
   .remote-band text { fill: var(--muted); font-size: 12px; }
   .lane-name { font-size: 11px; font-weight: 600; }
-  .lane-name.remote { font-style: italic; }
   .edge.going { stroke-dasharray: 5 4; opacity: 0.5; }
   .edge.new { stroke-dasharray: 6 3; }
   .node { cursor: grab; }
@@ -142,7 +141,7 @@
     font-size: var(--fs-sm);
     font-weight: 600;
     transition: background-color var(--dur-micro) var(--ease), border-color var(--dur-micro) var(--ease), opacity var(--dur-micro) var(--ease);
-    border-radius: 0;
+    border-radius: var(--r-sm);
     background: var(--panel);
     color: var(--accent);
     border: 2px dashed var(--accent);
@@ -164,7 +163,7 @@
     box-shadow: var(--shadow);
   }
   .v2-pill.k-gap::before { display: none; }
-  .preview, .tip { border: 2px solid var(--line-strong); border-radius: 0; box-shadow: var(--shadow); }
+  .preview, .tip { border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow); }
   .reflog h2 { margin: 0; font-size: 20px; font-weight: 600; }
   .ghost {
     position: fixed;
@@ -174,11 +173,11 @@
     font-weight: 600;
     font-size: var(--fs-sm);
     transform: translate(12px, 12px);
-    border-radius: 0;
+    border-radius: var(--r-sm);
     background: var(--panel);
     color: var(--text);
     border: 2px solid var(--accent);
-    box-shadow: 3px 3px 0 var(--line-strong);
+    box-shadow: var(--shadow);
     opacity: 1;
   }
   /* 그래프 확대 표시 (오른쪽 아래). 애니메이션 없음 */

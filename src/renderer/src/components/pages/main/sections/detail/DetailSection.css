@@ -36,7 +36,7 @@
   .hist { padding-left: 18px; margin: 4px 0; }
   .hist li { margin-bottom: 6px; }
   .hist .muted { display: block; font-size: 11px; }
-  .blame { font: 12px/1.5 "JetBrains Mono", ui-monospace, monospace; max-height: 60vh; overflow: auto; }
+  .blame { font: 12px/1.5 var(--font-code); max-height: 60vh; overflow: auto; }
   .bl { display: grid; grid-template-columns: 170px 36px 1fr; gap: 6px; }
   .bl.first { border-top: 1px solid var(--line); }
   .bl-meta { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--muted); font-size: 11px; }
@@ -46,7 +46,7 @@
   button.link:hover { text-decoration: underline; }
   .hunk pre .pick { cursor: pointer; border-left: 3px solid transparent; padding-left: 3px; }
   .hunk pre .pick:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
-  .hunk pre .pick:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
+  .hunk pre .pick:focus-visible { outline: 1px solid var(--focus); outline-offset: -1px; }
   .hunk pre .pick[aria-checked="true"] { border-left-color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, transparent); }
   .diff .dh {
     padding: 4px 8px;
@@ -62,7 +62,7 @@
   .diff-tools { display: inline-flex; align-items: center; gap: 8px; font-weight: 400; }
   .diff-tools .seg button { min-width: 0; padding: 1px 8px; }
   .diff-tools label { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; }
-  table.split { width: 100%; border-collapse: collapse; table-layout: fixed; font: 12px/1.45 "JetBrains Mono", ui-monospace, monospace; }
+  table.split { width: 100%; border-collapse: collapse; table-layout: fixed; font: 12px/1.45 var(--font-code); }
   table.split col.nc { width: 3.2em; }
   table.split td { padding: 0 6px; white-space: pre-wrap; word-break: break-all; vertical-align: top; }
   table.split td.no { color: var(--muted); text-align: right; user-select: none; padding-right: 4px; }
@@ -94,10 +94,10 @@
     user-select: text;
     background: var(--panel);
   }
-  .reword input:focus-visible { outline-offset: 0; outline: none; border: 2px solid var(--accent); }
+  .reword input:focus-visible { outline-offset: 0; outline: none; border: 2px solid var(--focus); }
   .tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); border-bottom-width: 2px; }
   .diff, .hunk { border-color: var(--line); }
-  .diff pre .add, .hunk pre .add, table.split td.add { background: var(--accent-bg); }
+  .diff pre .add, .hunk pre .add, table.split td.add { background: var(--ok-bg); } /* 선택 바탕(accent-bg)과 구분 */
   .diff pre .del, .hunk pre .del, table.split td.del { background: var(--danger-bg); }
   .sig-badge { display: inline-block; font-size: var(--fs-sm); padding: 0 8px; border-radius: var(--r-pill); border: 1px solid var(--line); color: var(--muted); }
   .sig-badge.sig-verified { color: var(--ok); border-color: var(--ok); }

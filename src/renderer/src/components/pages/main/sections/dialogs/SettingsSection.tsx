@@ -144,7 +144,7 @@ const SettingsSection = () => {
           <SigningRow isOpen={isOpen} />
           <HooksRow isOpen={isOpen} />
         </div>
-        <div className="ask-actions"><button type="submit" className="primary">{t("common.close")}</button></div>
+        <div className="ask-actions"><button type="submit">{t("common.close")}</button></div>
       </form>
     </dialog>
   );

@@ -2,6 +2,6 @@
 @layer layout {
   .sidebar, .detail { background: var(--chrome); padding: 10px 12px; overflow: auto; }
   .main { flex: 1; display: grid; min-height: 0; grid-template-columns: 300px minmax(0, 1fr) 380px; }
-  .sidebar { border-right: 2px solid var(--line-strong); padding: 12px; }
-  .detail { border-left: 2px solid var(--line-strong); padding: 16px; }
+  .sidebar { border-right: 1px solid var(--line); padding: 12px; }
+  .detail { border-left: 1px solid var(--line); padding: 16px; }
 }

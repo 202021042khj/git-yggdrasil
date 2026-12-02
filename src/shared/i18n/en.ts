@@ -440,6 +440,7 @@ export const en: Messages = {
   "wk.handleTip": "Drag onto a branch label or commit · right-click for menu",
   "wk.summary": (p) => `${p.changed} changed · ${p.staged} staged`,
   "wk.onlyChanged": "Changed only",
+  "wk.resize": "Resize the working tree list",
   "wk.hint": "Check to stage (folders include everything inside). Drag a file or folder onto a branch label to commit just that path.",
   "ex.pickDir": (p) => `Choose where to put the folder for ${p.branch}`,
   "ex.wtAdd": (p) => `Check out ${p.branch} in another folder (worktree)`,

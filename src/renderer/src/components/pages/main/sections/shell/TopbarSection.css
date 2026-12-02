@@ -16,23 +16,22 @@
     background: var(--chrome);
     min-height: 52px;
     padding: 8px 12px 8px 16px;
-    border-bottom: 2px solid var(--line-strong);
+    border-bottom: 1px solid var(--line);
   }
   .brand { display: inline-flex; align-items: center; font-size: var(--fs-lg); gap: 8px; }
-  .brand .logo { width: 26px; height: 26px; flex: none; }
+  .brand .logo { width: 34px; height: 26px; flex: none; }
   .brand .brand-name {
     font-family: var(--font-brand);
-    font-style: italic;
-    font-weight: 400;
-    font-size: 22px;
+    font-weight: 800;
+    font-size: 19px;
     line-height: 1;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.03em;
   }
   .topbar #repo-path { flex: 1 1 0; min-width: 0; font-family: var(--font-code); font-size: var(--fs-sm); }
   .sync { display: inline-flex; margin: 0 4px; gap: 0; }
   .sync .sync-btn { border-color: var(--line-strong); }
   .sync .sync-btn + .sync-btn { margin-left: -1px; }
-  .sync-btn.hot:not(:disabled) { font-weight: 600; background: var(--accent-bg); color: var(--accent); border-color: var(--line-strong); }
+  .sync-btn.hot:not(:disabled) { font-weight: 600; background: var(--panel); color: var(--accent); border-color: var(--line-strong); } /* 받을 · 보낼 커밋이 있음: 배경은 그대로 두고 글자만 강조 (툴바 무게 줄임) */
   #undo, #redo, #help-toggle { background: transparent; border-color: transparent; }
   #undo:hover, #redo:hover, #help-toggle:hover { background: var(--hover); border-color: transparent; }
   #search-open { min-width: 140px; justify-content: space-between; background: var(--bg); border-color: var(--line); color: var(--muted); }
@@ -47,8 +46,8 @@
     overflow: auto;
     background: var(--panel);
     padding: 4px 16px 12px;
-    border: 2px solid var(--line-strong);
-    border-radius: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
     box-shadow: var(--shadow);
   }
 }

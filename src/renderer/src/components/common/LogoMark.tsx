@@ -1,4 +1,4 @@
-/** Yggdrasil 로고 (왼쪽 git 흐름 · 오른쪽 나무). 선은 글자 색, 잎은 테마 색 */
+/** Yggdrasil 로고: 깎인 면의 까마귀 머리 (Figma "Logo/v2/Raven-A"). 색은 tokens.css 의 --raven-* (라이트 · 다크) */
 const LogoMark = () => (
   <svg className="logo" aria-hidden="true">
     <use href="#logo" />

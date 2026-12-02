@@ -18,7 +18,7 @@
   .pr-line2 { display: flex; align-items: center; gap: 4px; min-width: 0; font-size: 11px; }
   .pr-line2 .muted { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pr-row:hover, .pr-row:focus-visible { background: var(--hover); }
-  .pr-badge { flex: none; font-size: 10.5px; padding: 0 5px; border: 1px solid var(--line); color: var(--muted); border-radius: 999px; }
+  .pr-badge { flex: none; font-size: 10.5px; padding: 0 5px; border: 1px solid transparent; background: var(--tag-bg); color: var(--tag); border-radius: 999px; }
   .pr-badge.ok { color: var(--ok); background: var(--accent-bg); border-color: transparent; }
   .pr-badge.bad { color: var(--danger); background: var(--danger-bg); border-color: transparent; }
   .pr-badge.wait { color: var(--tag); background: var(--tag-bg); border-color: transparent; }

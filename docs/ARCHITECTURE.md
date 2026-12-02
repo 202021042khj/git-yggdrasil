@@ -83,7 +83,7 @@ dev/debug.ts   window.__yggDebug (개발 · 테스트 실행에서만)
 - **git 조작은 `actions.run({ op, args, summary })` 로만.** 실행 중 표시, 멈춘 작업 차단, 실행 기록, 결과 반영, 후속 질문을 여기서 처리합니다.
 - **미리보기는 `model/preview.ts` 가 계산만.** 실제 실행은 main 이 하고, 화면은 결과 저장소 상태를 다시 받아 그립니다.
 - **기능이 다른 기능의 메뉴에 끼어들 때는 등록 함수로.** 예: GitHub PR 항목은 `registerContextProvider` 로 더합니다.
-- **스타일은 쓰는 파일 옆에.** `FooSection.tsx` 의 스타일은 같은 폴더 `FooSection.css` 에 두고 맨 위에서 import 합니다. 파일마다 `@layer components { … }`, 색·간격은 `styles/tokens.css` 변수만. 템플릿은 styled-components 를 쓰지만 이 앱은 CSS 파일을 유지합니다. 디자인 원본은 Figma "App · Foundations / Components / Screens".
+- **스타일은 쓰는 파일 옆에.** `FooSection.tsx` 의 스타일은 같은 폴더 `FooSection.css` 에 두고 맨 위에서 import 합니다. 파일마다 `@layer components { … }`, 색·간격은 `styles/tokens.css` 변수만. 템플릿은 styled-components 를 쓰지만 이 앱은 CSS 파일을 유지합니다. 디자인 원본은 Figma "v2 · Foundations / App Components / App Screens" (변수 컬렉션 "App v2").
 - **`model/`, `lib/` 는 DOM 을 만지지 않습니다.** (`model/layout.ts` 는 SVG 문자열을 만들 뿐)
 
 ## 이름 · import

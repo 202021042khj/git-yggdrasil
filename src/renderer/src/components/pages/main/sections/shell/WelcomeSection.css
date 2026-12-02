@@ -9,19 +9,18 @@
   #welcome-gh { margin-top: 0; }
   .welcome-card {
     background: var(--panel);
-    border: 2px solid var(--line-strong);
+    border: 1px solid var(--line);
     box-shadow: var(--shadow);
     padding: 40px;
     width: min(560px, calc(100vw - 32px));
   }
-  .welcome-card .logo { width: 72px; height: 72px; display: block; margin-bottom: 12px; }
+  .welcome-card .logo { width: 96px; height: 72px; display: block; margin-bottom: 12px; }
   .welcome-card h1 {
     margin: 0 0 8px;
     font-family: var(--font-brand);
-    font-style: italic;
-    font-weight: 400;
+    font-weight: 800;
+    letter-spacing: -0.03em;
     font-size: 40px;
-    letter-spacing: -0.015em;
   }
   .recent {
     flex-direction: column;

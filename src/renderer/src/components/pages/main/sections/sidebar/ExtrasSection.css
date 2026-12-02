@@ -8,7 +8,7 @@
   .ex-row button { min-height: 22px; padding: 1px 6px; font-size: 11px; }
   .ex-note { font-size: 12px; line-height: 1.5; margin: 6px 0; }
   .ex-note.warn { color: var(--tag); }
-  .badge.wt { color: var(--tag); border-color: color-mix(in srgb, var(--tag) 50%, transparent); }
+  .badge.wt { color: var(--tag); background: var(--tag-bg); border-color: transparent; }
   .ex-row:hover { background: var(--hover); }
   .tag-mini {
     font-size: 9.5px;

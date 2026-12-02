@@ -21,19 +21,18 @@
     max-height: 70vh;
     overflow: auto;
     background: var(--panel);
-    border: 2px solid var(--line-strong);
-    border-radius: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
     box-shadow: var(--shadow);
     padding: 4px 0;
   }
   .v2-menu .m-title {
-    font-size: 11px;
+    /* 제목에 커밋 메시지가 들어가므로 대소문자를 바꾸지 않는다 */
+    font-size: 12px;
     color: var(--muted);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
     font-weight: 600;
     padding: 6px 12px 4px;
   }
@@ -48,8 +47,8 @@
     text-align: left;
     min-height: 40px;
     padding: 6px 12px;
-    border-radius: 0;
+    border-radius: var(--r-sm);
   }
-  .v2-menu button:hover, .v2-menu button:focus-visible { outline-offset: -2px; background: var(--accent); color: var(--on-accent); }
-  .v2-menu button:hover .m-cmd, .v2-menu button:focus-visible .m-cmd { color: inherit; opacity: 0.8; }
+  .v2-menu button:hover, .v2-menu button:focus-visible { outline-offset: -2px; background: var(--hover); color: var(--text); }
+  .v2-menu button:hover .m-cmd, .v2-menu button:focus-visible .m-cmd { color: var(--muted); }
 }

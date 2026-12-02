@@ -438,6 +438,7 @@ export const ko = {
   "wk.handleTip": "브랜치 이름표나 커밋에 끌어 놓기 · 오른쪽 클릭으로 메뉴",
   "wk.summary": (p: { changed: number; staged: number }) => `변경 ${p.changed} · staged ${p.staged}`,
   "wk.onlyChanged": "변경만",
+  "wk.resize": "작업 영역 목록 높이 조절",
   "wk.hint": "체크하면 stage (폴더는 하위 전체). 파일이나 폴더를 브랜치 이름표에 끌면 그 경로만 커밋합니다.",
   "ex.pickDir": (p: { branch: string }) => `${p.branch} 를 체크아웃할 폴더를 넣을 곳`,
   "ex.wtAdd": (p: { branch: string }) => `${p.branch} 를 다른 폴더에 체크아웃 (worktree)`,

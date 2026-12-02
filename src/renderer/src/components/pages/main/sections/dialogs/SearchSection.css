@@ -8,11 +8,11 @@
     width: 100%;
     font-size: 15px;
     border: 0;
-    border-bottom: 2px solid var(--line-strong);
+    border-bottom: 1px solid var(--line);
     padding: 14px 16px;
     background: transparent;
   }
-  dialog.search input:focus-visible { outline: none; border: 0; border-bottom: 2px solid var(--accent); }
+  dialog.search input:focus-visible { outline: none; border: 0; border-bottom: 2px solid var(--focus); }
   .search-list { max-height: 50vh; overflow: auto; margin-top: 6px; padding: 0; }
   .sr {
     display: grid;

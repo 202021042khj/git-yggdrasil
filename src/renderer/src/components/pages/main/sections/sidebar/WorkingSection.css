@@ -2,7 +2,12 @@
 @layer components {
   .working-card.drop-hover { outline: 2px dashed var(--accent); outline-offset: 2px; }
   .working-handle:hover { border-color: var(--accent); }
-  .file-tree { font-size: var(--fs-sm); max-height: 42vh; overflow: auto; margin: 0 -4px; }
+  .file-tree { font-size: var(--fs-sm); max-height: 42vh; overflow: auto; margin: 0 -4px; } /* 높이는 분할 손잡이가 style 로 덮어쓴다 */
+  /* 사이드바 분할 손잡이 (Figma "SplitHandle"): 가운데 짧은 막대, 끌면 파일 목록 높이가 바뀐다 */
+  .split-handle { position: relative; height: 12px; margin: 4px -4px 0; cursor: row-resize; touch-action: none; border-radius: var(--r-sm); }
+  .split-handle::after { content: ""; position: absolute; left: 50%; top: 50%; width: 36px; height: 4px; transform: translate(-50%, -50%); border-radius: var(--r-pill); background: var(--line-strong); }
+  .split-handle:hover::after, .split-handle:focus-visible::after { background: var(--muted); }
+  .split-handle:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
   .ft-row.clean { color: var(--muted); cursor: default; }
   .ft-row input:disabled { visibility: hidden; }
   .ft-row .chev { width: 12px; text-align: center; color: var(--muted); cursor: pointer; flex: none; }
@@ -48,7 +53,7 @@
     user-select: text;
     background: var(--panel);
   }
-  #commit-msg:focus-visible { outline-offset: 0; outline: none; border: 2px solid var(--accent); }
+  #commit-msg:focus-visible { outline-offset: 0; outline: none; border: 2px solid var(--focus); }
   .working-handle {
     cursor: grab;
     padding: 7px;
@@ -72,7 +77,7 @@
   }
   .ft-row:hover { background: var(--hover); }
   .ft-row.active { background: var(--accent-bg); }
-  .ft-row input { margin: 0; cursor: pointer; accent-color: var(--accent); }
+  .ft-row input { margin: 0; cursor: pointer; accent-color: var(--tag); }
 }
 @layer components {
   /* 폴더 접기 화살표는 button 이다: 단추 기본 모양을 지운다 */

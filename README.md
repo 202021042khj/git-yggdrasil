@@ -1,6 +1,9 @@
 <div align="center">
 
-<img src="docs/assets/logo.svg" width="112" alt="Yggdrasil logo" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg" />
+  <img src="docs/assets/logo.svg" width="128" alt="Yggdrasil logo" />
+</picture>
 
 # Yggdrasil
 
@@ -31,9 +34,9 @@ No commands to memorize, and every step can be undone with <kbd>⌘Z</kbd>.
 
 ## ✨ Why Yggdrasil
 
-> Git is a tree. You should be able to *touch* it.
+> Git is a tree. You should be able to touch it.
 
-- **🌳 Drag, don't type.** Drop a commit onto a branch to move or copy it. Drop a branch onto another to merge or rebase. A ghost preview shows the result *before* you let go.
+- **🌳 Drag, don't type.** Drop a commit onto a branch to move or copy it. Drop a branch onto another to merge or rebase. A ghost preview shows the result before you let go.
 - **🛟 Safe by design.** History edits are computed with `git merge-tree` without touching your working tree. If something would conflict, **nothing changes** and you're told which files.
 - **↩️ Undo everything.** Every operation is logged with the exact git command it ran, and <kbd>⌘Z</kbd> / <kbd>⇧⌘Z</kbd> walk back and forth through them.
 - **🎓 Learn git as you go.** Each drop target and menu item shows the real command (`git cherry-pick …`, `git rebase --onto …`). Copy them into your terminal anytime.
@@ -60,7 +63,7 @@ Yggdrasil isn't code-signed yet, so your OS asks for confirmation once.
 
 **macOS (15 Sequoia or later)**
 1. Open the app. When “Yggdrasil” Not Opened appears, click **Done** (don't move it to the Trash).
-2. Open **System Settings › Privacy & Security**, scroll to *Security*, and click **Open Anyway** next to Yggdrasil.
+2. Open **System Settings › Privacy & Security**, scroll to **Security**, and click **Open Anyway** next to Yggdrasil.
 3. Confirm with your password or Touch ID. From now on it opens normally.
 
 If macOS says the app “is damaged”, run this once:
@@ -86,10 +89,28 @@ Every release lists a SHA-256 checksum next to each file on the [Releases](https
 <td width="50%" valign="top">
 
 ### Drag to rewrite history
-Drag a commit onto a branch label. Pick **Move**, **Copy (cherry-pick)** or **Merge** from the menu that appears. The ghost graph shows the outcome, and the exact git commands are listed.
+Drag a commit onto a branch label. Every place you can drop lights up, the resulting graph is drawn as a ghost, and the git commands are shown before you let go.
 
 </td>
 <td width="50%"><img src="docs/assets/en/drag.jpg" alt="Dragging a commit with a ghost preview" /></td>
+</tr>
+<tr>
+<td><img src="docs/assets/en/menu.jpg" alt="Drop menu with Move, Copy and Merge and their git commands" /></td>
+<td valign="top">
+
+### Choose what happens on drop
+When more than one thing makes sense, a menu opens right where you let go. Each choice shows the git command it will run. Pick with a number key, or press <kbd>Esc</kbd> to cancel.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### Every step is logged and undoable
+The activity log lists each operation with the exact git command. Press <kbd>⌘Z</kbd> to step back and <kbd>⇧⌘Z</kbd> to redo. Old branch positions are kept under <code>refs/yggdrasil/backup/</code>.
+
+</td>
+<td><img src="docs/assets/en/result.jpg" alt="Activity log after a cherry-pick, ready to undo" /></td>
 </tr>
 <tr>
 <td><img src="docs/assets/en/rebase.jpg" alt="Clean up commits dialog" /></td>

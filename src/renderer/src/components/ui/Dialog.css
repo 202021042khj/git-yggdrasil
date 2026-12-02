@@ -35,14 +35,14 @@
     user-select: text;
     background: var(--panel);
   }
-  .ask input:focus-visible { outline-offset: 0; outline: none; border: 2px solid var(--accent); }
-  .ask input[type="checkbox"] { width: auto; margin: 0; accent-color: var(--accent); }
+  .ask input:focus-visible { outline-offset: 0; outline: none; border: 2px solid var(--focus); }
+  .ask input[type="checkbox"] { width: auto; margin: 0; accent-color: var(--tag); }
   .ask {
     width: min(420px, calc(100vw - 32px));
     background: var(--panel);
     color: var(--text);
-    border: 2px solid var(--line-strong);
-    border-radius: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
     box-shadow: var(--shadow);
     padding: 20px 24px;
   }

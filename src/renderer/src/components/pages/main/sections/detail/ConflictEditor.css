@@ -22,7 +22,7 @@
   .ce-side { min-width: 0; }
   .ce-side.b { border-left: 1px solid var(--line); }
   .ce-label { font-size: 11px; color: var(--muted); padding: 2px 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .ce-side pre { margin: 0; padding: 4px 6px; font-size: 12px; max-height: 200px; overflow: auto; }
+  .ce-side pre { margin: 0; padding: 4px 6px; font-size: 12px; max-height: 200px; overflow-x: auto; overflow-y: auto; overscroll-behavior: contain; } /* 상자마다 따로 세로 스크롤 */
   .ce-result-label { display: block; margin-top: 8px; font-size: 12px; font-weight: 600; }
   .ce-actions { display: flex; justify-content: flex-end; margin-top: 6px; }
   .ce-actions .primary {
@@ -33,7 +33,7 @@
   }
   .ce-result {
     width: 100%;
-    font: 12px/1.45 "JetBrains Mono", ui-monospace, monospace;
+    font: 12px/1.45 var(--font-code);
     color: var(--text);
     border: 1px solid var(--line);
     border-radius: var(--r-sm);
@@ -48,7 +48,7 @@
     border: 2px solid var(--danger);
     background: var(--danger-bg);
   }
-  .ce-conflict { border: 1px solid var(--danger, #e5534b); border-radius: var(--r-sm); margin: 6px 0; overflow: hidden; border-width: 2px; }
+  .ce-conflict { border: 1px solid var(--danger); border-radius: var(--r-sm); margin: 6px 0; overflow: hidden; border-width: 2px; }
   .ce-side.a pre { background: var(--accent-bg); }
   .ce-side.b pre { background: var(--tag-bg); }
 }
