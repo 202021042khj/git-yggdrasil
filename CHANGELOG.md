@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.0](https://github.com/202021042khj/git-yggdrasil/compare/v0.4.0...v0.5.0) (2026-12-02)
+
+
+### Features
+
+* new design, new logo and reproducible screen captures ([8e84ab4](https://github.com/202021042khj/git-yggdrasil/commit/8e84ab464a9876032f987776095369406c366d0b))
+* new design, new logo and reproducible screen captures ([3162301](https://github.com/202021042khj/git-yggdrasil/commit/3162301360190bcce362cc925ad97f3331b99e0f))
+
 ## [0.4.0](https://github.com/202021042khj/git-yggdrasil/compare/v0.3.0...v0.4.0) (2026-11-29)
 
 
